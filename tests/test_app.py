@@ -10,6 +10,20 @@ def test_homepage_renders_weather_dashboard():
     assert b"<title>Weather Dashboard</title>" in response.data
 
 
+def test_health_endpoint_returns_ok_status():
+    response = create_app().test_client().get("/health")
+
+    assert response.status_code == 200
+    assert response.get_json() == {"status": "ok"}
+
+
+def test_version_endpoint_returns_version():
+    response = create_app().test_client().get("/version")
+
+    assert response.status_code == 200
+    assert response.get_json() == {"version": "1.0.0"}
+
+
 def test_weather_blueprint_is_registered():
     app = create_app()
 
@@ -22,7 +36,7 @@ def test_weather_blueprint_is_registered():
 def test_module_level_app_serves_homepage():
     response = application.test_client().get("/")
 
-    assert response.status_code == 201
+    assert response.status_code == 200
 
 
 def test_homepage_static_assets_are_available():

@@ -47,3 +47,4 @@ curl "http://127.0.0.1:5000/api/weather?city=London&unit=celsius"
 ## Notes
 - Uses Open-Meteo Geocoding API and Forecast API.
 - Weather responses are cached briefly in memory to reduce repeated upstream calls.
+- Repository code ownership is defined in `.github/CODEOWNERS`.
